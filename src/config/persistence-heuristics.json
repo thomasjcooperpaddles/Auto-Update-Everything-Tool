@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source": "docs/research_2026-11-25/p09_integrity_security.md P9.4 (standard DFIR patterns; MITRE ATT&CK T1547.001/.004, T1546.003/.010/.012, T1053.005, T1543.003, T1176). Regexes are case-insensitive and applied to the full command line.",
+  "suspicious_command_patterns": [
+    { "pattern": "powershell(\\.exe)?\\b.*\\s-(e|en|enc|enco|encod|encode|encoded|encodedcommand)\\s", "reason": "encoded PowerShell command" },
+    { "pattern": "\\bmshta(\\.exe)?\\b", "reason": "mshta (HTML application host)" },
+    { "pattern": "\\b(rundll32|regsvr32)(\\.exe)?\\b.*(https?://|\\\\\\\\)", "reason": "rundll32/regsvr32 loading from a URL or share" },
+    { "pattern": "\\bregsvr32(\\.exe)?\\b.*\\s/i:", "reason": "regsvr32 /i scriptlet" },
+    { "pattern": "\\b(wscript|cscript)(\\.exe)?\\b.*\\\\(temp|tmp|appdata)\\\\", "reason": "script host running from a temp/AppData folder" },
+    { "pattern": "\\bcertutil(\\.exe)?\\b.*-(urlcache|decode)", "reason": "certutil download/decode" },
+    { "pattern": "\\bbitsadmin(\\.exe)?\\b.*/transfer", "reason": "bitsadmin transfer" }
+  ],
+  "user_writable_prefixes": ["%TEMP%", "%APPDATA%", "%LOCALAPPDATA%", "%ProgramData%", "%PUBLIC%"],
+  "wmi_default_consumers": ["SCM Event Log Consumer"],
+  "wmi_default_consumers_source": "Inbox NTEventLogEventConsumer on Windows 10/11 [V 2026-11-26 G16: the only consumer present on a clean-ish machine]"
+}

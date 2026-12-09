@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "docs/research_2026-11-25/p11_norton_defender.md P11.1. Strings are a STARTER set: current Publisher/service/WSC names must be confirmed on a VM with Norton installed (P11.2).",
+  "display_name_regex": "^Norton",
+  "publisher_regex": "^(Gen Digital|NortonLifeLock|Symantec)",
+  "uninstall_path_regex": "\\\\NortonInstaller\\\\\\{0C55C096-0F1D-4F28-AAA2-85EF591126E7\\}\\\\",
+  "exclude_display_regex": "Endpoint Protection",
+  "family_regex": "^Norton Family",
+  "private_browser_regex": "^Norton Private Browser",
+  "service_name_regex": "^(Norton|NortonSecurity|nsWscSvc|NortonFirewall)",
+  "wsc_display_regex": "^Norton"
+}

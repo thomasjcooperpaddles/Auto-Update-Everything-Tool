@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "source": "docs/research_2026-11-25/p05_firewall.md (WFC 6.41, UI process wfcUI.exe since 6.9.4.0; service name not confirmed; simplewall/TinyWall block outside Windows Firewall rules)",
+  "managers": [
+    { "name": "Windows Firewall Control (Malwarebytes/Binisoft)", "processes": ["wfcUI.exe", "wfc.exe"], "services": ["_wfcs"], "note": "Secure Rules can disable rules added by others, including this tool's; its own settings are the real fix." },
+    { "name": "simplewall", "processes": ["simplewall.exe"], "services": [], "note": "Filters with WFP directly: its blocks are invisible to Get-NetFirewallRule." },
+    { "name": "TinyWall", "processes": ["TinyWall.exe"], "services": ["TinyWall"], "note": "May reset Windows Firewall rules; blocks may be invisible to the inventory." },
+    { "name": "GlassWire", "processes": ["GlassWire.exe"], "services": ["GlassWire"], "note": "Can create its own block rules." }
+  ]
+}

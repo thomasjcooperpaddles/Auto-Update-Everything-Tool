@@ -1,0 +1,16 @@
+   -    \    |    /    -                                                                                                                         Name                                                Id                                      Version
+-----------------------------------------------------------------------------------------------------------------
+Microsoft .NET Windows Desktop Runtime 10.0         Microsoft.DotNet.DesktopRuntime.10      10.0.15
+Microsoft .NET Windows Desktop Runtime 3.1          Microsoft.DotNet.DesktopRuntime.3_1     3.1.32
+Microsoft .NET Windows Desktop Runtime 5.0          Microsoft.DotNet.DesktopRuntime.5       5.0.17
+Microsoft .NET Windows Desktop Runtime 6.0          Microsoft.DotNet.DesktopRuntime.6       6.0.36
+Microsoft .NET Windows Desktop Runtime 6.0 (x86)    Microsoft.DotNet.DesktopRuntime.6.x86   6.0.36
+Microsoft .NET Windows Desktop Runtime 7.0          Microsoft.DotNet.DesktopRuntime.7       7.0.20
+Microsoft .NET Windows Desktop Runtime 7.0 (x86)    Microsoft.DotNet.DesktopRuntime.7.x86   7.0.20
+Microsoft .NET Windows Desktop Runtime 8.0          Microsoft.DotNet.DesktopRuntime.8       8.0.34
+Microsoft Windows Desktop Runtime - 8.0.25 (arm64)  Microsoft.DotNet.DesktopRuntime.8.arm64 8.0.25
+Microsoft Windows Desktop Runtime - 8.0.25 (x64)    Microsoft.DotNet.DesktopRuntime.8.x64   8.0.25
+Microsoft Windows Desktop Runtime - 8.0.25 (x86)    Microsoft.DotNet.DesktopRuntime.8.x86   8.0.25
+Microsoft .NET Windows Desktop Runtime 9.0          Microsoft.DotNet.DesktopRuntime.9       9.0.23
+Microsoft .NET Windows Desktop Runtime 11.0 Preview Microsoft.DotNet.DesktopRuntime.Preview 11.0.0-rc.3.26522.148
+Microsoft .NET Windows Desktop Runtime 11.0         Microsoft.DotNet.DesktopRuntime.11      11.0.0

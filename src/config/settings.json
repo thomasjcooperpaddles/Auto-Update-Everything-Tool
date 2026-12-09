@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "event_window_days": 30,
+  "free_space_min_gb": {
+    "system_drive": 20,
+    "stick": 8
+  },
+  "timeouts_sec": {
+    "default": 1200,
+    "dism": 3600,
+    "dism_restore_max": 9000,
+    "dism_idle": 900,
+    "sfc": 3600,
+    "cdb": 300,
+    "reliability": 120,
+    "oem": 3600,
+    "defender_scan": 3600,
+    "winget": 1800,
+    "wu_search": 1800
+  },
+  "kill_switch_failures": 2,
+  "time": {
+    "_note": "[OP 2026-12-04] time is fixed first; 'use the actual IP not just time.windows.com'. NIST publishes fixed IP addresses (tf.nist.gov servers list: time-a-g 129.6.15.28, time-b-g 129.6.15.29), so the clock can be checked and set while DNS is broken. NIST and time.windows.com do not leap-smear (Google does and asks not to mix). NIST: never query more than once every 4 s -> stripchart /period:5.",
+    "ntp_servers": ["129.6.15.28", "129.6.15.29", "time.windows.com"]
+  },
+  "dns": {
+    "_note": "[OP 2026-12-04] 'DNS server is 8.8.8.8 as a default until user changes it.' Used (1) when no DNS the adapter has answers (fallback after the network's own DHCP DNS) and (2) by the S09 rule for adapters on public or no DNS (replaces OpenDNS). 8.8.4.4 is Google's second server. Change both lists to use another resolver.",
+    "servers_ipv4": ["8.8.8.8", "8.8.4.4"],
+    "servers_ipv6": ["2001:4860:4860::8888", "2001:4860:4860::8844"]
+  },
+  "health": {
+    "wear_fail_pct": 90,
+    "wear_warn_pct": 80,
+    "timeout_events_fail": 5,
+    "battery_worn_wear_pct": 20,
+    "battery_replace_wear_pct": 40
+  },
+  "audits": {
+    "signature_max_user_writable_files": 5000,
+    "_full_scan_note": "[OP 2026-11-27] DISM /ScanHealth + sfc /verifyonly (the 22-min part of S03) run only on a machine seen for the first time, after a drastic change (OS build, edition, install date, model or CPU differs), when the last full scan found a problem, or when it is older than this many hours. Otherwise S03 runs DISM /CheckHealth (seconds) and reuses the last full result. Real use: 720 (30 days). Dev mode (testing): full_scan_max_age_hours_dev.",
+    "full_scan_max_age_hours": 720,
+    "full_scan_max_age_hours_dev": 24
+  },
+  "store": {
+    "_note": "[OP 2026-11-27] S10 Store step: wait settle_sec for the Store to queue work, then stop as soon as no Store install is active (or, if the queue cannot be read, when app versions are unchanged for idle_minutes). Never longer than max_minutes.",
+    "settle_sec": 90,
+    "max_minutes": 15,
+    "idle_minutes": 3
+  },
+  "oem": {
+    "_note": "[OP 2026-11-27] The tool installs no new app except config\\baseline-apps.json. A missing OEM driver tool (Dell Command | Update) is therefore not installed; set true to allow it again.",
+    "install_missing_tool": false,
+    "_note_packs": "[OP 2026-12-08] Drivers straight from the maker, no vendor app: the official driver-pack catalog of Dell / HP / Lenovo for this model, hash + maker signature checked, only INFs for hardware in the PC, never firmware, pnputil one INF at a time (Windows installs only better-ranked drivers). false = Windows Update drivers only.",
+    "driver_packs": true
+  },
+  "patchmypc": {
+    "_note": "#4. Portable Patch My PC Home Updater v5 from tools\\PatchMyPC (SOURCE.json hash checked in S01). /silent is what PMPC's own v5 scheduled task passes (vendor staff log, research p04 P4.1); the v4-era FAQ lists /s. Change args here if a VM test shows otherwise.",
+    "args": ["/silent"],
+    "timeout_sec": 3600
+  },
+  "watchdog": {
+    "_note": "[2026-11-29] run-level guard (src/Core/Watchdog.psm1): a stage running past its limit is stopped and recorded, a crash is recorded, run-only settings are put back. Limits sit above the tools' own time limits.",
+    "poll_sec": 30,
+    "stage_minutes": { "default": 60, "S03": 150, "S04": 100, "S05": 180, "S07": 90, "S08": 300, "S10": 420, "S12": 90, "S14": 150 }
+  }
+}

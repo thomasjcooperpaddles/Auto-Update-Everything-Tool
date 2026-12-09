@@ -1,0 +1,5 @@
+﻿started 2026-11-26T10:53:42.0373764-05:00 elevated=True
+dism uninstallwindow exit=1168
+dism analyze exit=0 ms=133484
+volumecaches exit=True
+finished 2026-11-26T10:55:55.6668974-05:00

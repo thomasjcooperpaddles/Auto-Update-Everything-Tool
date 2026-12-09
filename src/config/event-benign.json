@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "note": "Error event groups that S12 must NOT count as NEW (they would block S14 deep cleanup for no reason). Only events Microsoft itself documents as harmless go here, each with its source. Matching groups are still logged, as class BENIGN.",
+  "events": [
+    { "provider": "Microsoft-Windows-Windows Firewall With Advanced Security", "id": 2042, "reason": "Config Read Failed / More data is available, logged at every restart since KB5060829 (June 2025); Microsoft: does not indicate a problem with Windows Firewall and can be disregarded", "source": "Microsoft Windows release health known issue for KB5060829 (2025-06/07); seen in VM cycle 20261128-004801 right after the CU restart" }
+  ]
+}

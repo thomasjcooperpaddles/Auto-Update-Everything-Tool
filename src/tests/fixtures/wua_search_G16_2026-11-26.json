@@ -1,0 +1,149 @@
+[
+    {
+        "UpdateId":  "d8c906de-17e7-496f-98f3-9c24a475a569",
+        "Title":  "Western Digital Technologies - WDC_SAM - 4.55.25.661",
+        "KBs":  [
+
+                ],
+        "Categories":  [
+                           "Drivers"
+                       ],
+        "Type":  2,
+        "BrowseOnly":  false,
+        "IsMandatory":  false,
+        "EulaAccepted":  true,
+        "MaxDownloadSize":  26092,
+        "RebootBehavior":  2,
+        "DriverClass":  "OtherHardware",
+        "DriverHardwareID":  "usbstor\\otherwd______ses_device______",
+        "DriverProvider":  "Western Digital Technologies",
+        "DriverModel":  "WD SES Device",
+        "DriverVerDate":  "2020-07-06"
+    },
+    {
+        "UpdateId":  "42dd4477-f539-4af2-b409-b9bd5aa1ac5c",
+        "Title":  "Intel Corporation Bluetooth Driver Update (24.70.0.4)",
+        "KBs":  [
+
+                ],
+        "Categories":  [
+                           "Drivers"
+                       ],
+        "Type":  2,
+        "BrowseOnly":  false,
+        "IsMandatory":  false,
+        "EulaAccepted":  true,
+        "MaxDownloadSize":  2447007,
+        "RebootBehavior":  2,
+        "DriverClass":  "OtherHardware",
+        "DriverHardwareID":  "usb\\vid_8087\u0026pid_0026\u0026rev_0002",
+        "DriverProvider":  "Intel Corporation",
+        "DriverModel":  "Intel(R) Wireless Bluetooth(R)",
+        "DriverVerDate":  "2026-07-31"
+    },
+    {
+        "UpdateId":  "50674373-abec-468e-a446-6937db599deb",
+        "Title":  "Intel net Driver Update (24.70.0.3)",
+        "KBs":  [
+
+                ],
+        "Categories":  [
+                           "Drivers"
+                       ],
+        "Type":  2,
+        "BrowseOnly":  false,
+        "IsMandatory":  false,
+        "EulaAccepted":  true,
+        "MaxDownloadSize":  25726861,
+        "RebootBehavior":  2,
+        "DriverClass":  "Networking",
+        "DriverHardwareID":  "pci\\ven_8086\u0026dev_7a70\u0026subsys_40708086",
+        "DriverProvider":  "Intel",
+        "DriverModel":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "DriverVerDate":  "2026-07-29"
+    },
+    {
+        "UpdateId":  "ec8c40e3-cfa0-4373-bc87-58014f7103e3",
+        "Title":  "Intel Corporation Extension Driver Update (24.1070.0.1)",
+        "KBs":  [
+
+                ],
+        "Categories":  [
+                           "Drivers"
+                       ],
+        "Type":  2,
+        "BrowseOnly":  false,
+        "IsMandatory":  false,
+        "EulaAccepted":  true,
+        "MaxDownloadSize":  19066,
+        "RebootBehavior":  2,
+        "DriverClass":  "Extension",
+        "DriverHardwareID":  "pci\\ven_8086\u0026dev_7a70",
+        "DriverProvider":  "Intel Corporation",
+        "DriverModel":  "Intel® PROSet/Wireless WiFi Software extension",
+        "DriverVerDate":  "2026-07-26"
+    },
+    {
+        "UpdateId":  "fe9c3d12-e141-48df-aae0-cb5b3f497a0a",
+        "Title":  "Intel Corporation SoftwareComponent Driver Update (24.1070.0.1)",
+        "KBs":  [
+
+                ],
+        "Categories":  [
+                           "Drivers"
+                       ],
+        "Type":  2,
+        "BrowseOnly":  false,
+        "IsMandatory":  false,
+        "EulaAccepted":  true,
+        "MaxDownloadSize":  681705,
+        "RebootBehavior":  2,
+        "DriverClass":  "OtherHardware",
+        "DriverHardwareID":  "swc\\vid_8086\u0026pid_pie\u0026sid_0001",
+        "DriverProvider":  "Intel Corporation",
+        "DriverModel":  "Intel® PROSet/Wireless WiFi Software extension",
+        "DriverVerDate":  "2026-07-26"
+    },
+    {
+        "UpdateId":  "1baf9ff6-aaf2-41ad-88b7-94d32ab49695",
+        "Title":  "Dell, Inc. Firmware Driver Update (0.1.36.0)",
+        "KBs":  [
+
+                ],
+        "Categories":  [
+                           "Drivers"
+                       ],
+        "Type":  2,
+        "BrowseOnly":  false,
+        "IsMandatory":  false,
+        "EulaAccepted":  true,
+        "MaxDownloadSize":  41095362,
+        "RebootBehavior":  2,
+        "DriverClass":  "Firmware",
+        "DriverHardwareID":  "uefi\\res_{789a9ef7-5455-4cba-87a4-0c936cf5f4e5}",
+        "DriverProvider":  "Dell, Inc.",
+        "DriverModel":  "System Firmware 1.36.0",
+        "DriverVerDate":  "2026-09-01"
+    },
+    {
+        "UpdateId":  "702e6ed7-4f31-4f3b-9f49-de333467baf8",
+        "Title":  "Microsoft Corporation AudioProcessingObject Driver Update (1.0.4.55794)",
+        "KBs":  [
+
+                ],
+        "Categories":  [
+                           "Drivers"
+                       ],
+        "Type":  2,
+        "BrowseOnly":  false,
+        "IsMandatory":  false,
+        "EulaAccepted":  true,
+        "MaxDownloadSize":  32248281,
+        "RebootBehavior":  2,
+        "DriverClass":  "OtherHardware",
+        "DriverHardwareID":  "swc\\ven_msft\u0026audio_effectpack_voiceclarity",
+        "DriverProvider":  "Microsoft Corporation",
+        "DriverModel":  "Voice Clarity",
+        "DriverVerDate":  "2026-10-16"
+    }
+]

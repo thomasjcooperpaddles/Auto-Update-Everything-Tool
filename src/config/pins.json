@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Packages the tool never auto-updates (#2). The tool's own list, so the stick carries the policy to every machine; winget's own 'pin' is not used. Each entry: { id (exact winget Id), reason, until (optional yyyy-MM-dd; expired pins are ignored with a log line) }.",
+  "unknown_location_policy": "skip",
+  "unknown_location_policy_help": "skip = a package whose install folder cannot be found is not upgraded (it cannot be confirmed closed, B11); upgrade = upgrade it anyway.",
+  "pins": []
+}

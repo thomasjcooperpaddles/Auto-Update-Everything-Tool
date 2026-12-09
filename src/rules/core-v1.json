@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "name": "core rule table v1 (roadmap P8.9)",
+  "rules": [
+    {
+      "id": "hw-whea-fatal", "title": "Fatal hardware error logged (WHEA 18)", "layer": "hardware", "tier": "report",
+      "detect": { "type": "event_count", "params": { "provider": "Microsoft-Windows-WHEA-Logger", "id": 18, "min": 1 } },
+      "preconditions": [], "touches": ["hardware"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "Hardware faults are report-only (B10).", "sources": ["docs/research_2026-11-25/p07_health_gate.md P7.3"]
+    },
+    {
+      "id": "sys-unexpected-shutdowns", "title": "Unexpected shutdowns (Kernel-Power 41 / EventLog 6008)", "layer": "hardware", "tier": "report",
+      "detect": { "type": "unexpected_shutdowns", "params": { "min": 2 } },
+      "preconditions": [], "touches": ["power"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "Kernel-Power 41 BugcheckCode is decimal; all-zero = power loss or hang.", "sources": ["https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart"]
+    },
+    {
+      "id": "bsod-recent", "title": "Blue screen in the event window", "layer": "drivers", "tier": "report",
+      "detect": { "type": "bugcheck_present", "params": {} },
+      "preconditions": [], "touches": ["drivers"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "The faulting driver is prioritised for S10 driver updates (P15.6); no direct fix.", "sources": ["docs/research_2026-11-25/p08_diagnose_bsod.md P8.10"]
+    },
+    {
+      "id": "os-component-store-corrupt", "title": "Component store corruption (DISM ScanHealth)", "layer": "os_integrity", "tier": "auto",
+      "detect": { "type": "flag", "params": { "flag": "integrity.component_store_repairable" } },
+      "preconditions": ["not_report_only", "no_pending_reboot"], "touches": ["component_store"],
+      "fix": { "type": "dism_restorehealth", "params": {} }, "verify": { "type": "integrity_clean", "params": {} }, "revert": { "type": "restore_point" },
+      "notes": "DISM repairs from Windows Update by default; a broken WU gives 0x800F0906, a mismatched local source 0x800F081F (P12.2). No command-level undo.",
+      "sources": ["docs/research_2026-11-25/p12_advanced_repair.md P12.2", "docs/research_2026-11-25/p09_integrity_security.md P9.1"]
+    },
+    {
+      "id": "os-system-files-corrupt", "title": "System file integrity violations (sfc /verifyonly)", "layer": "os_integrity", "tier": "auto",
+      "detect": { "type": "flag", "params": { "flag": "integrity.sfc_violations" } },
+      "preconditions": ["not_report_only", "no_pending_reboot"], "touches": ["component_store"],
+      "fix": { "type": "dism_restorehealth", "params": { "then_sfc": true } }, "verify": { "type": "integrity_clean", "params": {} }, "revert": { "type": "restore_point" },
+      "notes": "Shares 'component_store' with the rule above on purpose: when both fire, the guardrail treats them as one component and reports both; P12 runs DISM then sfc as one fix.",
+      "sources": ["docs/research_2026-11-25/p12_advanced_repair.md P12.2"]
+    },
+    {
+      "id": "svc-core-stopped", "title": "Core Windows service not running", "layer": "services", "tier": "auto",
+      "detect": { "type": "service_stopped", "params": { "names": ["BITS", "CryptSvc", "Winmgmt", "EventLog", "wuauserv", "Dnscache"] } },
+      "preconditions": ["not_report_only"], "touches": ["services"],
+      "fix": { "type": "service_start", "params": {} }, "verify": { "type": "service_running", "params": { "after_sec": 60 } }, "revert": { "type": "service_restore" },
+      "notes": "Only reported when the service is Auto-start and not running with a non-zero exit code or outside the ignore list (P8.5).",
+      "sources": ["docs/research_2026-11-25/p08_diagnose_bsod.md P8.5", "docs/research_2026-11-25/p12_advanced_repair.md P12.4"]
+    },
+    {
+      "id": "svc-update-disabled", "title": "A service Windows Update or the tool needs is Disabled", "layer": "services", "tier": "auto",
+      "detect": { "type": "service_disabled", "params": { "names": ["wuauserv", "BITS", "UsoSvc", "WaaSMedicSvc", "CryptSvc", "TrustedInstaller", "msiserver"] } },
+      "preconditions": ["not_report_only"], "touches": ["service:{instance}"],
+      "fix": { "type": "service_start", "params": {} }, "verify": { "type": "service_not_disabled", "params": {} }, "revert": { "type": "service_restore" },
+      "notes": "[2026-11-28, VM broken-1] 'debloat' tools set these to Disabled; Windows Update then fails with 0x80070422 and Start-Service throws. The fix sets the Windows default start type (Repair.psm1 ServiceDefaultStart, read from Win32_Service on a clean build 26300) and starts it once; revert sets Disabled again. The Windows Update Medic service may already have repaired wuauserv by the time the tool runs [community, unconfirmed by Microsoft]: then this rule simply does not match.",
+      "sources": ["https://learn.microsoft.com/en-us/windows/win32/bits/bits-startup-type", "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference (0x80070422)", "VM cycle 20261128-004801"]
+    },
+    {
+      "id": "svc-other-auto-stopped", "title": "Other Auto-start service not running", "layer": "services", "tier": "report",
+      "detect": { "type": "service_stopped", "params": { "names": ["*"] } },
+      "preconditions": [], "touches": ["services-other"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "Third-party services are reported, never started by the tool.", "sources": ["docs/research_2026-11-25/p08_diagnose_bsod.md P8.5"]
+    },
+    {
+      "id": "wu-service-not-running", "title": "Windows Update failed: service not running (0x80070422)", "layer": "services", "tier": "auto",
+      "detect": { "type": "wu_hresult", "params": { "hresults": ["0x80070422"], "min": 1 } },
+      "preconditions": ["not_report_only"], "touches": ["windows_update"],
+      "fix": { "type": "service_start", "params": { "names": ["wuauserv", "BITS"] } }, "verify": { "type": "wua_search_ok", "params": {} }, "revert": { "type": "service_restore" },
+      "notes": "", "sources": ["https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"]
+    },
+    {
+      "id": "wu-datastore-errors", "title": "Windows Update datastore / component errors", "layer": "services", "tier": "auto",
+      "detect": { "type": "wu_hresult_family", "params": { "families": ["datastore", "download-manager-bits", "update-handler"], "min": 2 } },
+      "preconditions": ["not_report_only", "no_pending_reboot"], "touches": ["windows_update"],
+      "fix": { "type": "wu_component_reset", "params": {} }, "verify": { "type": "wua_search_ok", "params": {} }, "revert": { "type": "snapshot_item" },
+      "notes": "Microsoft's reset procedure (P12.3): stop bits/wuauserv/cryptsvc, rename DataStore/Download/catroot2; WU history evidence is saved first.",
+      "sources": ["docs/research_2026-11-25/p12_advanced_repair.md P12.3"]
+    },
+    {
+      "id": "wu-servicing-stack", "title": "Windows Update needs a newer servicing stack (0x80242017)", "layer": "os_integrity", "tier": "report",
+      "detect": { "type": "wu_hresult", "params": { "hresults": ["0x80242017"], "min": 1 } },
+      "preconditions": [], "touches": ["windows_update"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "Resolved by the S10 Windows Update pass installing the SSU.", "sources": ["https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"]
+    },
+    {
+      "id": "wu-dns-proxy", "title": "Windows Update could not resolve its servers (0x8024402C)", "layer": "dns", "tier": "report",
+      "detect": { "type": "wu_hresult", "params": { "hresults": ["0x8024402C"], "min": 1 } },
+      "preconditions": [], "touches": ["dns"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "Points at DNS/proxy; see the tamper audit for proxy settings.", "sources": ["https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"]
+    },
+    {
+      "id": "dev-failed-start", "title": "Device failed to start (Code 10)", "layer": "drivers", "tier": "auto",
+      "detect": { "type": "device_code", "params": { "codes": [10] } },
+      "preconditions": ["not_report_only", "online"], "touches": ["device:{pnp}"],
+      "fix": { "type": "device_rescan_wu_driver", "params": {} }, "verify": { "type": "device_code_cleared", "params": {} }, "revert": { "type": "snapshot_item" },
+      "notes": "Rescan, then a Windows Update driver matched on a HARDWARE id only (P12.5).", "sources": ["https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages", "docs/research_2026-11-25/p12_advanced_repair.md P12.5"]
+    },
+    {
+      "id": "dev-no-driver", "title": "Device has no driver installed (Code 28)", "layer": "drivers", "tier": "auto",
+      "detect": { "type": "device_code", "params": { "codes": [28] } },
+      "preconditions": ["not_report_only", "online"], "touches": ["device:{pnp}"],
+      "fix": { "type": "device_rescan_wu_driver", "params": {} }, "verify": { "type": "device_code_cleared", "params": {} }, "revert": { "type": "snapshot_item" },
+      "notes": "", "sources": ["https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages"]
+    },
+    {
+      "id": "dev-reported-problems", "title": "Windows stopped the device (Code 43)", "layer": "drivers", "tier": "auto",
+      "detect": { "type": "device_code", "params": { "codes": [43] } },
+      "preconditions": ["not_report_only", "online"], "touches": ["device:{pnp}"],
+      "fix": { "type": "device_rescan_wu_driver", "params": {} }, "verify": { "type": "device_code_cleared", "params": {} }, "revert": { "type": "snapshot_item" },
+      "notes": "Microsoft's fix is uninstall/reinstall; the tool only rescans and offers a matched WU driver.", "sources": ["https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-failed-post-start"]
+    },
+    {
+      "id": "dev-other-problem", "title": "Device has another problem code", "layer": "drivers", "tier": "report",
+      "detect": { "type": "device_code", "params": { "codes": ["*"], "exclude": [10, 22, 28, 43, 45] } },
+      "preconditions": [], "touches": ["device-other:{pnp}"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "Includes Code 52 (unsigned driver): report only.", "sources": ["https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages"]
+    },
+    {
+      "id": "time-sync-broken", "title": "Windows time sync is switched off or has no time server", "layer": "time", "tier": "auto",
+      "detect": { "type": "time_sync_broken", "params": {} },
+      "preconditions": ["not_report_only"], "touches": ["time"],
+      "fix": { "type": "time_resync", "params": {} }, "verify": { "type": "time_sync_ok", "params": { "seconds": 5 } }, "revert": { "type": "time_config" },
+      "notes": "[OP 2026-12-04] time first. W32Time Disabled (moved here from svc-update-disabled), Type NoSync or an empty NtpServer. The fix sets the Windows default start type, the time servers from settings.json time.ntp_servers (NIST IP addresses first so it works without DNS [OP: 'use the actual IP not just time.windows.com'], then time.windows.com), and resyncs. No 'online' precondition: when offline it is retried right after the DNS repair. Revert puts the old W32Time Type / NtpServer / start type back.",
+      "sources": ["https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings", "https://tf.nist.gov/tf-cgi/servers.cgi", "VM cycle 20261203-075134 (guest clock 3 h ahead during DISM)"]
+    },
+    {
+      "id": "net-clock-offset", "title": "System clock is more than 60 s off", "layer": "time", "tier": "auto",
+      "detect": { "type": "clock_offset_over", "params": { "seconds": 60 } },
+      "preconditions": ["not_report_only"], "touches": ["time"],
+      "fix": { "type": "time_resync", "params": {} }, "verify": { "type": "clock_offset_under", "params": { "seconds": 5 } }, "revert": { "type": "time_config" },
+      "notes": "w32tm /resync has no /force; W32Time must run; non-domain PCs will not correct offsets over 15 h (MaxPos/MaxNegPhaseCorrection 54000 s), so the fix widens both limits for the resync and puts them back (P12.6). [OP 2026-12-04] runs first, right after the S04 restore point; offline -> retried after the DNS repair.", "sources": ["docs/research_2026-11-25/p12_advanced_repair.md P12.6", "https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings"]
+    },
+    {
+      "id": "net-offline-dns", "title": "No verified internet (DNS or HTTP probe failed)", "layer": "dns", "tier": "auto",
+      "detect": { "type": "internet_offline", "params": {} },
+      "preconditions": ["not_report_only"], "touches": ["dns"],
+      "fix": { "type": "dns_flush", "params": { "escalate_winsock": true } }, "verify": { "type": "internet_online", "params": {} }, "revert": { "type": "none" },
+      "notes": "If the flush does not restore the internet, S08 runs `netsh winsock reset` LAST (restart needed; S12 verifies after resume) unless a static IPv4, VPN or virtual adapter exists (then report only). `int ip reset` is never automatic: it wipes static IP settings (P12.6, #21).", "sources": ["docs/research_2026-11-25/p12_advanced_repair.md P12.6"]
+    },
+    {
+      "id": "space-system-low", "title": "System drive below the free-space minimum", "layer": "apps", "tier": "report",
+      "detect": { "type": "system_space_low", "params": {} },
+      "preconditions": [], "touches": ["disk_space"],
+      "fix": { "type": "none", "params": {} }, "verify": { "type": "none", "params": {} }, "revert": { "type": "none" },
+      "notes": "S06 temp cleanup runs anyway; S10 skips Windows Update while still low.", "sources": ["docs/research_2026-11-25/p01_preflight.md P1.7"]
+    },
+    {
+      "id": "defender-signatures-old", "title": "Defender signatures older than 24 h", "layer": "apps", "tier": "auto",
+      "detect": { "type": "flag", "params": { "flag": "defender.signature_old" } },
+      "preconditions": ["not_report_only", "online"], "touches": ["defender"],
+      "fix": { "type": "defender_update", "params": {} }, "verify": { "type": "defender_signature_fresh", "params": { "hours": 24 } }, "revert": { "type": "none" },
+      "notes": "Age computed in hours from AntivirusSignatureLastUpdated (P11). S07 performs the update.", "sources": ["docs/research_2026-11-25/p11_norton_defender.md"]
+    }
+  ]
+}

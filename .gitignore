@@ -1,0 +1,16 @@
+# Secrets and machine data never go in the repo
+src/dev/vm/accounts.json
+**/accounts.json
+src/logs/*
+!src/logs/.gitkeep
+src/state/*
+!src/state/machines/
+src/state/machines/*
+!src/state/machines/.gitkeep
+src/tests/results/
+# Large or generated
+temp/
+release_candidates/
+*.cab
+*.iso
+*.vdi

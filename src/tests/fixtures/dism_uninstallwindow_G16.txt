@@ -1,0 +1,12 @@
+﻿
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.9549
+
+Image Version: 10.0.26300.9974
+
+
+Error: 1168
+
+Element not found.
+
+The DISM log file can be found at C:\WINDOWS\Logs\DISM\dism.log

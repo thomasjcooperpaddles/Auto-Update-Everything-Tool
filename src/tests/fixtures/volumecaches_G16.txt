@@ -1,0 +1,31 @@
+﻿Active Setup Temp Folders
+Content Indexer Cleaner
+D3D Shader Cache
+Delivery Optimization Files
+Device Driver Packages
+Diagnostic Data Viewer database files
+Downloaded Program Files
+DownloadsFolder
+Feedback Hub Archive log files
+Internet Cache Files
+Language Pack
+Offline Pages Files
+Old ChkDsk Files
+Previous Installations
+Recycle Bin
+RetailDemo Offline Content
+Setup Log Files
+System error memory dump files
+System error minidump files
+Temporary Files
+Temporary Setup Files
+Temporary Sync Files
+Thumbnail Cache
+Update Cleanup
+Upgrade Discarded Files
+User file versions
+Windows Defender
+Windows Error Reporting Files
+Windows ESD installation files
+Windows Reset Log Files
+Windows Upgrade Log Files

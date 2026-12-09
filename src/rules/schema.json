@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "description": "Rule file format (roadmap P8.6, scope section 9). Rules are DATA: a rule names one detector type and one fixer type from the fixed lists below, which are implemented in src/Core/Rules.psm1 and src/Modules. Rule files cannot contain code.",
+  "rule_fields": {
+    "id": "unique id, kebab-case",
+    "title": "short text for the report",
+    "layer": "one of layers (bottom-up order, guardrail 3)",
+    "tier": "auto = may run in -Auto after its phase gate; report = never fixed automatically (guardrail 8)",
+    "detect": "{ type: <detector type>, params: {...} }",
+    "preconditions": "array of precondition names (guardrail 1)",
+    "touches": "array of component names; two matched rules sharing one -> neither auto-fixed (guardrail 2)",
+    "fix": "{ type: <fixer type>, params: {...} }",
+    "verify": "{ type: <verifier type>, params: {...} }",
+    "revert": "{ type: <revert type> }",
+    "notes": "free text",
+    "sources": "array of URLs / doc references backing the rule"
+  },
+  "layers_note": "[OP 2026-12-04] time first (a lot depends on an accurate clock), then DNS (all web services depend on it), then bottom-up. time + dns rules run right after the S04 restore point (Invoke-AutFoundationRepairs), before S05-S08.",
+  "layers": ["time", "dns", "hardware", "storage", "os_integrity", "services", "drivers", "network", "apps"],
+  "detector_types": ["service_stopped", "service_disabled", "device_code", "wu_hresult", "wu_hresult_family", "event_count", "clock_offset_over", "time_sync_broken", "internet_offline", "system_space_low", "bugcheck_present", "unexpected_shutdowns", "flag"],
+  "fixer_types": ["none", "service_start", "dism_restorehealth", "wu_component_reset", "device_rescan_wu_driver", "time_resync", "dns_flush", "winsock_reset", "temp_cleanup", "defender_update"],
+  "verifier_types": ["none", "service_running", "service_not_disabled", "integrity_clean", "wua_search_ok", "device_code_cleared", "clock_offset_under", "time_sync_ok", "dns_resolves", "internet_online", "free_space_over", "defender_signature_fresh"],
+  "revert_types": ["none", "service_restore", "snapshot_item", "restore_point", "time_config"],
+  "preconditions": ["online", "not_report_only", "ac_power", "no_pending_reboot", "wu_working"]
+}

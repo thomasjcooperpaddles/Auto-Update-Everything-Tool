@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "_note": "[OP 2026-11-27] The ONLY apps the tool installs. Everything else is update-only: the tool finds, detects and updates the apps already on the machine and never adds new ones. Each app below is installed when missing, silently, then any NEW desktop shortcut or startup entry it created is removed / disabled (logged, with how to undo it). WhatsApp Desktop was on the first list and was removed by the operator the same day.",
+  "remove_new_desktop_shortcuts": true,
+  "disable_new_startup_entries": true,
+  "apps": [
+    { "key": "7zip", "name": "7-Zip", "winget_id": "7zip.7zip", "scope": "machine", "present_if_arp": "^7-Zip" },
+    { "key": "klite", "name": "K-Lite Codec Pack (Standard)", "winget_id": "CodecGuide.K-LiteCodecPack.Standard", "scope": "machine", "present_if_arp": "^K-Lite (Codec Pack|Mega Codec Pack)" },
+    { "key": "dotnet", "name": "latest .NET Desktop Runtime for this machine", "family": "dotnet-desktop", "track": "latest", "_track_note": "latest = newest major winget offers (side by side with older majors; apps pick the runtime they need)" },
+    { "key": "java", "name": "latest Java LTS (Eclipse Temurin JRE) for this machine", "family": "temurin-jre", "track": "lts", "_track_note": "lts = newest long-term-support major (8, 11, 17, 21, 25, then every 2 years). A non-LTS Java is supported for 6 months only; set latest to follow every release" },
+    { "key": "powertoys", "name": "PowerToys", "winget_id": "Microsoft.PowerToys", "scope": "machine", "present_if_arp": "^PowerToys", "post": "powertoys-startup-off" },
+    { "key": "irfanview", "name": "IrfanView", "winget_id": "IrfanSkiljan.IrfanView", "scope": "machine", "present_if_arp": "^IrfanView" },
+    { "key": "windirstat", "name": "WinDirStat", "winget_id": "WinDirStat.WinDirStat", "scope": "machine", "present_if_arp": "^WinDirStat" }
+  ]
+}

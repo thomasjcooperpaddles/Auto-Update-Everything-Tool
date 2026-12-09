@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "note": "Operator answers the tool reads at run time. null = not answered yet: the safe default applies. D-02: 'opendns_on_laptops' lets S09 change DNS on laptops (default report only). D-04: 'location_unchanged' stops S09 touching location (default location OFF: desktops DisableLocation=1, laptops LetAppsAccessLocation=2). See docs/DECISIONS.md.",
+  "D-02": null,
+  "D-04": null
+}

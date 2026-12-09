@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "source": "docs/research_2026-11-25/p16_verify_cleanup.md P16.3b handler table; scope S14. Default deny: every VolumeCaches subkey not in 'include' (or 'gate_only' when the S13 gate passes) gets StateFlags<profile>=0. /sagerun runs on EVERY drive (/d ignored), so Recycle Bin=0 also protects the stick and external disks (B9).",
+  "profile": 4217,
+  "include": [
+    "Temporary Files",
+    "Temporary Setup Files",
+    "Delivery Optimization Files",
+    "Internet Cache Files",
+    "Downloaded Program Files",
+    "Thumbnail Cache",
+    "D3D Shader Cache",
+    "Windows Error Reporting Files",
+    "Windows Error Reporting Archive Files",
+    "Windows Error Reporting Queue Files",
+    "Windows Error Reporting System Archive Files",
+    "Windows Error Reporting System Queue Files",
+    "Windows Upgrade Log Files",
+    "Setup Log Files",
+    "Temporary Sync Files",
+    "Service Pack Cleanup",
+    "Active Setup Temp Folders",
+    "RetailDemo Offline Content",
+    "Content Indexer Cleaner",
+    "BranchCache",
+    "Windows Defender",
+    "Feedback Hub Archive log files",
+    "Diagnostic Data Viewer database files"
+  ],
+  "gate_only": [
+    "Previous Installations",
+    "Upgrade Discarded Files"
+  ],
+  "never": [
+    "Recycle Bin",
+    "DownloadsFolder",
+    "User file versions",
+    "Offline Files",
+    "Temporary Offline Files",
+    "Old ChkDsk Files",
+    "Windows ESD installation files",
+    "Language Pack",
+    "Update Cleanup",
+    "Device Driver Packages",
+    "System error minidump files",
+    "System error memory dump files"
+  ],
+  "no_stateflags": ["Offline Pages Files"],
+  "cleanmgr_timeout_sec": 3600,
+  "cleanmgr_idle_kill_sec": 300
+}
